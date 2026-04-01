@@ -229,6 +229,7 @@ const buildOptions: esbuild.BuildOptions = {
     'turndown',
     'vscode-jsonrpc',
     'xss',
+    'node-fetch',
   ],
 
   jsx: 'automatic',
@@ -259,7 +260,7 @@ const buildOptions: esbuild.BuildOptions = {
   // doesn't misclassify this file as CJS when it sees `module`/`exports`
   // references inside bundled lodash-es CJS detection code.
   banner: {
-    js: '#!/usr/bin/env node\n',
+    js: '#!/usr/bin/env node\nimport { createRequire as __createRequire } from "module";\nconst require = __createRequire(import.meta.url);\n',
   },
 
 

@@ -43,3 +43,6 @@ tmp/
 temp/
 
 
+
+# Local secrets
+apikey
